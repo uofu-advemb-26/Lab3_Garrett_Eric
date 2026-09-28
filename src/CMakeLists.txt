@@ -1,6 +1,5 @@
 # This is the main binary. List your C files here.
 add_executable(hello_freertos
-    hello_freertos.c
     threads.c
     )
 
