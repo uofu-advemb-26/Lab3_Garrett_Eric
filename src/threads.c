@@ -5,7 +5,7 @@
 #include <pico/stdlib.h>
 #include <pico/multicore.h>
 #include <pico/cyw43_arch.h>
-#include "semaphore.h"
+#include "semaphore_test.h"
 
 #define MAIN_TASK_PRIORITY      ( tskIDLE_PRIORITY + 1UL )
 #define MAIN_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
@@ -22,15 +22,15 @@ void side_thread(void *params)
 {
 	while (1) {
         vTaskDelay(100);
-        if (semaphore_loop(semaphore, &counter, "side", 10) != pdTRUE)
-	}
+        semaphore_loop(semaphore, &counter, "side", 10);
+    }
 }
 
 void main_thread(void *params)
 {
-    int on = 0;
     while (1) {
         cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, on);
+        vTaskDelay(100);
         semaphore_loop(semaphore, &counter, "main", portMAX_DELAY);
         on = !on;
     }

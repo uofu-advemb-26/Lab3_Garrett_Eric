@@ -1,12 +1,11 @@
 #include <stdio.h>
-#include "semaphore.h"
+#include "semaphore_test.h"
 #include <FreeRTOS.h>
 #include <semphr.h>
 
-BaseType_t semaphore_loop(SemaphoreHandle_t sem, int *counter,
-                   const char *src, TickType_t timeout)
+BaseType_t semaphore_loop(SemaphoreHandle_t sem, int *counter, const char *src, TickType_t timeout)
 {
-BaseType_t status = xSemaphoreTake(sem, timeout);
+    BaseType_t status = xSemaphoreTake(sem, timeout);
     if (status != pdTRUE)
         return status;                 /* didn't get the lock: no side effect */
 
