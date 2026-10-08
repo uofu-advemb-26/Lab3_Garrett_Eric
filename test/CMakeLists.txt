@@ -1,4 +1,4 @@
-add_executable(mytest test.c unity_config.c ../src/semaphore.c)
+add_executable(mytest test.c unity_config.c ../src/semaphore.c ../src/deadlock.c)
 
 target_link_libraries(mytest PRIVATE
   pico_stdlib
