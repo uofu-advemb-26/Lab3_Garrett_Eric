@@ -57,19 +57,6 @@ void test_repeated_calls(void) {
     TEST_ASSERT_EQUAL_INT(5, counter);
 }
 
-static void runner(void *p) {
-    while (1)
-    {
-        vTaskDelay(pdMS_TO_TICKS(5000));    /* time to open the serial monitor */
-        UNITY_BEGIN();
-        RUN_TEST(test_lock_available_increments);
-        RUN_TEST(test_lock_held_times_out);
-        RUN_TEST(test_repeated_calls);
-        vTaskDelay(pdMS_TO_TICKS(5000));
-        UNITY_END();
-    }
-}
-
 void test_two_deadlock(void)
 {
     lock_a = xSemaphoreCreateCounting(1, 1);
@@ -97,6 +84,20 @@ void test_two_deadlock(void)
     TEST_ASSERT_EQUAL(0, uxSemaphoreGetCount(lock_a));   /* both locks are held */
     TEST_ASSERT_EQUAL(0, uxSemaphoreGetCount(lock_b));
     TEST_ASSERT_EQUAL_INT(0, completed);                 /* nobody got both locks */
+}
+
+static void runner(void *p) {
+    while (1)
+    {
+        vTaskDelay(pdMS_TO_TICKS(5000));    /* time to open the serial monitor */
+        UNITY_BEGIN();
+        RUN_TEST(test_lock_available_increments);
+        RUN_TEST(test_lock_held_times_out);
+        RUN_TEST(test_repeated_calls);
+        RUN_TEST(test_two_deadlock);
+        vTaskDelay(pdMS_TO_TICKS(5000));
+        UNITY_END();
+    }
 }
 
 int main(void) {
