@@ -20,7 +20,7 @@ int on;
 
 void side_thread(void *params)
 {
-	while (1) {
+while (1) {
         vTaskDelay(100);
         semaphore_loop(semaphore, &counter, "side", 10);
     }
